@@ -1,18 +1,18 @@
-/* Site behaviour: the page types itself in like a shell command, and the
+/* Site behaviour: the page command types itself in, and the
  * prompt at the bottom is live. Navigation is real links (tabs at the top,
  * and typed commands that open the matching page). Everything is
  * progressive enhancement: with JavaScript off the whole page is readable. */
 (function () {
   'use strict';
 
-  var DATA = {"pubs": [{"id": "hada2025hybrid", "y": 2025, "v": "ACM TOSN", "t": "A Hybrid Approach for Localisation of Sensor Nodes in Remote Locations", "j": "ACM Transactions on Sensor Networks", "doi": "10.1145/3715914", "u": "https://doi.org/10.1145/3715914", "type": "article", "key": "journal", "a": "Accurate localisation of nodes in a wireless sensor network (WSN) is imperative for several important applications. In this paper, we propose a hybrid technique for node localisation in large WSN deployments coupling Random Forest machine learning and multilateration."}, {"id": "hada2024dynamic", "y": 2024, "v": "ACM TECS", "t": "Dynamic Cluster Head Selection in Wireless Sensor Networks", "j": "ACM Transactions on Embedded Computing Systems", "doi": "10.1145/3696452", "u": "https://doi.org/10.1145/3696452", "type": "article", "key": "journal", "a": "Dynamic cluster head selection algorithm designed for resource-constrained sensor networks to optimize residual energy utilization and extend network longevity."}, {"id": "hada2023priority", "y": 2023, "v": "IEEE ICAC3N", "t": "Priority Aware Task Scheduling Algorithm for Asymmetric Multi-Core Edge Processors", "j": "IEEE International Conference on Advances in Computing, Communication Control and Networking", "doi": "10.1109/ICAC3N60023.2023.10541334", "u": "https://doi.org/10.1109/ICAC3N60023.2023.10541334", "type": "inproceedings", "key": "booktitle", "a": "Priority aware scheduler for asymmetric multi-core edge processors in Linux, matching task priority with core computing performance for high-priority latency reduction."}], "res": [{"id": "hm-fgl", "t": "Hybrid 3D localisation", "d": "A hybrid localisation algorithm combining particle swarm optimisation with factor graph optimisation for three-dimensional wireless sensor network localisation. In development.", "tags": "PSO, factor graphs, 3D"}, {"id": "metaheuristics", "t": "Metaheuristics for localisation", "d": "Comparative study of metaheuristic optimisers applied to sensor node localisation, covering PSO, SSA, ACO, MVO, CMA-ES and differential evolution.", "tags": "benchmarking, metaheuristics"}, {"id": "wifi-rssi", "t": "WiFi RSSI fingerprinting", "d": "Indoor positioning from WiFi RSSI fingerprints for assisted-living settings, aimed at elderly and Alzheimer's care.", "tags": "assisted living, RSSI"}, {"id": "lorawan-mac", "t": "MAC-layer traffic classification", "d": "Machine learning applied to MAC-layer traffic classification in LoRaWAN networks.", "tags": "LoRaWAN, MAC layer"}, {"id": "federated-edge", "t": "Learning on edge clusters", "d": "Federated learning across Raspberry Pi clusters for Hindi NLP and hate-speech detection, evaluating FedAvg and FedProx under non-IID data.", "tags": "FedAvg, FedProx, non-IID"}, {"id": "camera-3d", "t": "3D indoor localisation with cameras", "d": "Integrating camera input with radio-based estimation to improve three-dimensional indoor position accuracy.", "tags": "sensor fusion, computer vision"}, {"id": "wildfire", "t": "AI-assisted wildfire detection", "d": "Continuing the Melghat Tiger Reserve line of work on early wildfire detection using sensing and machine learning.", "tags": "environmental sensing, Melghat"}]};
+  document.documentElement.classList.add('interactive');
+  var DATA = {"role": "FAPESP Postdoctoral Fellow", "location": "Rio de Janeiro, Brazil", "pubs": [{"id": "hada2026systematic", "y": 2026, "date": "2026-12", "v": "Array", "t": "Systematic effects of evaluation protocols in WiFi fingerprint localisation: Uncertainty and dependence on survey geometry", "j": "Array", "doi": "10.1016/j.array.2026.101407", "u": "https://doi.org/10.1016/j.array.2026.101407", "type": "article", "key": "journal", "authors": ["Hada, Rupendra Pratap Singh", "Hada, Hemendra Singh"], "fields": {"pages": "101407"}, "cites": 0, "cited_on": "2026-12-29", "a": "We examine how evaluation protocols and survey geometry affect reported accuracy and uncertainty in WiFi fingerprint localisation.", "bib": "@article{hada2026systematic,\n  title = {Systematic effects of evaluation protocols in WiFi fingerprint localisation: Uncertainty and dependence on survey geometry},\n  author = {Hada, Rupendra Pratap Singh and Hada, Hemendra Singh},\n  journal = {Array},\n  year = {2026},\n  pages = {101407},\n  doi = {10.1016/j.array.2026.101407}\n}"}, {"id": "hada2025hybrid", "y": 2025, "date": "2025-03-23", "v": "ACM TOSN", "t": "A Hybrid Approach for Localisation of Sensor Nodes in Remote Locations", "j": "ACM Transactions on Sensor Networks", "doi": "10.1145/3715914", "u": "https://doi.org/10.1145/3715914", "type": "article", "key": "journal", "authors": ["Hada, Rupendra Pratap Singh", "Srivastava, Abhishek"], "fields": {"volume": "21", "number": "2", "pages": "1--33"}, "cites": 5, "cited_on": "2026-12-29", "a": "We combine angle of arrival (AoA) and received signal strength (RSSI) to locate sensors iteratively with a single beacon. Simulations and a field prototype test the method beyond the initial beacon’s radio range.", "bib": "@article{hada2025hybrid,\n  title = {A Hybrid Approach for Localisation of Sensor Nodes in Remote Locations},\n  author = {Hada, Rupendra Pratap Singh and Srivastava, Abhishek},\n  journal = {ACM Transactions on Sensor Networks},\n  year = {2025},\n  volume = {21},\n  number = {2},\n  pages = {1--33},\n  doi = {10.1145/3715914}\n}"}, {"id": "hada2024dynamic", "y": 2024, "date": "2024-07-24", "v": "ACM TECS", "t": "Dynamic Cluster Head Selection in WSN", "j": "ACM Transactions on Embedded Computing Systems", "doi": "10.1145/3665867", "u": "https://doi.org/10.1145/3665867", "type": "article", "key": "journal", "authors": ["Hada, Rupendra Pratap Singh", "Srivastava, Abhishek"], "fields": {"volume": "23", "number": "4", "pages": "1--27"}, "cites": 29, "cited_on": "2026-12-29", "a": "We form sensor clusters in two stages and select each cluster head using its remaining energy, distances to the cluster centre and base station, and connectivity to other nodes. We evaluate the method in simulations and on a hardware prototype.", "bib": "@article{hada2024dynamic,\n  title = {Dynamic Cluster Head Selection in WSN},\n  author = {Hada, Rupendra Pratap Singh and Srivastava, Abhishek},\n  journal = {ACM Transactions on Embedded Computing Systems},\n  year = {2024},\n  volume = {23},\n  number = {4},\n  pages = {1--27},\n  doi = {10.1145/3665867}\n}"}, {"id": "hada2024priority", "y": 2024, "date": "2024", "v": "ICWE", "t": "A Novel Priority Based Scheduler for Asymmetric Multi-core Edge Computing", "j": "Current Trends in Web Engineering", "doi": "10.1007/978-3-031-50385-6_1", "u": "https://doi.org/10.1007/978-3-031-50385-6_1", "type": "inproceedings", "key": "booktitle", "authors": ["Hada, Rupendra Pratap Singh", "Srivastava, Abhishek"], "fields": {"publisher": "Springer Nature Switzerland", "pages": "7--18"}, "cites": 0, "cited_on": "2026-12-29", "a": "This work explores how a scheduler can match task priorities to cores with different performance and energy characteristics on an edge device.", "bib": "@inproceedings{hada2024priority,\n  title = {A Novel Priority Based Scheduler for Asymmetric Multi-core Edge Computing},\n  author = {Hada, Rupendra Pratap Singh and Srivastava, Abhishek},\n  booktitle = {Current Trends in Web Engineering},\n  year = {2024},\n  publisher = {Springer Nature Switzerland},\n  pages = {7--18},\n  doi = {10.1007/978-3-031-50385-6_1}\n}"}, {"id": "hada2023priority", "y": 2023, "date": "2023-12-26", "v": "JWE", "t": "Priority Based Scheduler for Asymmetric Multi-core Edge Computing", "j": "Journal of Web Engineering", "doi": "10.13052/jwe1540-9589.2262", "u": "https://doi.org/10.13052/jwe1540-9589.2262", "type": "article", "key": "journal", "authors": ["Hada, Rupendra Pratap Singh", "Srivastava, Abhishek"], "fields": {"volume": "22", "number": "6", "pages": "871--888"}, "cites": 2, "cited_on": "2026-12-29", "a": "Our scheduler assigns high-priority tasks to high-performance cores and other tasks to energy-efficient cores. In our tests, scheduling time for high-priority tasks improved by up to 16% compared with the Linux scheduler.", "bib": "@article{hada2023priority,\n  title = {Priority Based Scheduler for Asymmetric Multi-core Edge Computing},\n  author = {Hada, Rupendra Pratap Singh and Srivastava, Abhishek},\n  journal = {Journal of Web Engineering},\n  year = {2023},\n  volume = {22},\n  number = {6},\n  pages = {871--888},\n  doi = {10.13052/jwe1540-9589.2262}\n}"}, {"id": "hada2023hybrid", "y": 2023, "date": "2023-06-21", "v": "JWE", "t": "A Study and Analysis of a New Hybrid Approach for Localization in Wireless Sensor Networks", "j": "Journal of Web Engineering", "doi": "10.13052/jwe1540-9589.2224", "u": "https://doi.org/10.13052/jwe1540-9589.2224", "type": "article", "key": "journal", "authors": ["Hada, Rupendra Pratap Singh", "Aggarwal, Uttkarsh", "Srivastava, Abhishek"], "fields": {"volume": "22", "number": "2", "pages": "279--302"}, "cites": 9, "cited_on": "2026-12-29", "a": "We use a random forest to estimate sensor positions from signal strength, then apply iterative multilateration to extend coverage. We test the approach in simulation and on a prototype.", "bib": "@article{hada2023hybrid,\n  title = {A Study and Analysis of a New Hybrid Approach for Localization in Wireless Sensor Networks},\n  author = {Hada, Rupendra Pratap Singh and Aggarwal, Uttkarsh and Srivastava, Abhishek},\n  journal = {Journal of Web Engineering},\n  year = {2023},\n  volume = {22},\n  number = {2},\n  pages = {279--302},\n  doi = {10.13052/jwe1540-9589.2224}\n}"}, {"id": "hada2021product", "y": 2021, "date": "2021-11-15", "v": "IJNGC", "t": "A product recommendation system for solving the cold start problem", "j": "International Journal of Next-Generation Computing", "doi": "10.47164/ijngc.v12i4.312", "u": "https://doi.org/10.47164/ijngc.v12i4.312", "type": "article", "key": "journal", "authors": ["Chouhan, Shrutika", "Hada, Rupendra Pratap Singh"], "fields": {"volume": "12", "number": "4"}, "cites": 1, "cited_on": "2026-12-29", "a": "We combine frequent browsing patterns with current clickstreams and filter recommendations by cost, brand and reviews when a system has little user history.", "bib": "@article{hada2021product,\n  title = {A product recommendation system for solving the cold start problem},\n  author = {Chouhan, Shrutika and Hada, Rupendra Pratap Singh},\n  journal = {International Journal of Next-Generation Computing},\n  year = {2021},\n  volume = {12},\n  number = {4},\n  doi = {10.47164/ijngc.v12i4.312}\n}"}], "res": [{"id": "hm-fgl", "t": "Hybrid 3D localisation", "d": "A hybrid localisation algorithm combining particle swarm optimisation with factor graph optimisation for three-dimensional wireless sensor network localisation. In development.", "tags": "PSO, factor graphs, 3D"}, {"id": "metaheuristics", "t": "Metaheuristics for localisation", "d": "Comparative study of metaheuristic optimisers applied to sensor node localisation, covering PSO, SSA, ACO, MVO, CMA-ES and differential evolution.", "tags": "benchmarking, metaheuristics"}, {"id": "wifi-rssi", "t": "WiFi RSSI fingerprinting", "d": "Indoor positioning from WiFi RSSI fingerprints for assisted-living settings, aimed at elderly and Alzheimer's care.", "tags": "assisted living, RSSI"}, {"id": "lorawan-mac", "t": "MAC-layer traffic classification", "d": "Machine learning applied to MAC-layer traffic classification in LoRaWAN networks.", "tags": "LoRaWAN, MAC layer"}, {"id": "federated-edge", "t": "Learning on edge clusters", "d": "Federated learning across Raspberry Pi clusters for Hindi NLP and hate-speech detection, evaluating FedAvg and FedProx under non-IID data.", "tags": "FedAvg, FedProx, non-IID"}, {"id": "camera-3d", "t": "3D indoor localisation with cameras", "d": "Integrating camera input with radio-based estimation to improve three-dimensional indoor position accuracy.", "tags": "sensor fusion, computer vision"}, {"id": "wildfire", "t": "AI-assisted wildfire detection", "d": "Continuing the Melghat Tiger Reserve line of work on early wildfire detection using sensing and machine learning.", "tags": "environmental sensing, Melghat"}]};
   var root = document.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var out = document.getElementById('out');
   var live = document.getElementById('live');
   var inp = document.getElementById('in');
   var psEl = document.getElementById('ps');
-  var main = document.getElementById('main');
   var ttl = document.getElementById('ttl');
   var cwd = '~', hist = [], hi = -1, busy = false, skip = false, queue = [];
 
@@ -58,12 +58,12 @@
     d.className = 'ln ' + (cls || '');
     d.innerHTML = html;
     live.appendChild(d);
-    out.scrollTop = out.scrollHeight;
+    if (document.activeElement === inp) out.scrollTop = out.scrollHeight;
     return d;
   }
   function L(h, c) { return { h: h, c: c || '' }; }
   var GAP = { gap: 1 };
-  function cmd(c, label) { return '<a data-cmd="' + c + '" tabindex="0">' + (label || c) + '</a>'; }
+  function cmd(c, label) { return '<button type="button" data-cmd="' + c + '">' + (label || c) + '</button>'; }
   function ext(u, t) { return '<a href="' + u + '" target="_blank" rel="noopener">' + (t || u) + '</a>'; }
   function KV(rows) {
     return L('<dl class="kv">' + rows.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('') + '</dl>');
@@ -89,9 +89,7 @@
    * Commands that print in place
    *-----------------------------------------------------------*/
 
-  function bib(p) {
-    return [L('@' + p.type + '{' + p.id + ',\n  title = {' + p.t + '},\n  author = {Hada, Rupendra Pratap Singh and Srivastava, Abhishek},\n  ' + p.key + ' = {' + p.j + '},\n  year = {' + p.y + '}\n}')];
-  }
+  function bib(p) { return [L(esc(p.bib))]; }
   function listDir(d) {
     if (d === '~') {
       return Object.keys(FILES).map(function (f) { return '<span>' + f + '</span>'; })
@@ -120,7 +118,7 @@
     ];
   };
   C.neofetch = function () {
-    return [L('<pre class="art">  ____  _   _        <span class="a">rupendra</span>@<span class="a">home</span>\n |  _ \\| | | |       ----------------\n | |_) | |_| |       <span class="a">role</span>      Assistant Professor\n |  _ &lt;|  _  |       <span class="a">next</span>      Postdoc, UFRJ, Brazil\n |_| \\_\\_| |_|       <span class="a">degree</span>    PhD, IIT Indore, 2025\n                     <span class="a">focus</span>     WSN, edge ML, scheduling\n                     <span class="a">kernel</span>    Linux CFS, big.LITTLE\n                     <span class="a">location</span>  Gurugram, India\n                     <span class="a">shell</span>     zsh 5.9</pre>')];
+    return [L('<pre class="art">  ____  _   _        <span class="a">rupendra</span>@<span class="a">home</span>\n |  _ \\| | | |       ----------------\n | |_) | |_| |       <span class="a">role</span>      ' + esc(DATA.role) + '\n |  _ &lt;|  _  |       <span class="a">institute</span> COPPE/UFRJ\n |_| \\_\\_| |_|       <span class="a">degree</span>    PhD, IIT Indore, 2025\n                     <span class="a">focus</span>     WSN, edge ML, scheduling\n                     <span class="a">kernel</span>    Linux CFS, big.LITTLE\n                     <span class="a">location</span>  ' + esc(DATA.location) + '\n                     <span class="a">shell</span>     zsh 5.9</pre>')];
   };
   C.date = function () { return [L(new Date().toString())]; };
   C.pwd = function () { return [L(cwd === '~' ? '/home/rupendra' : '/home/rupendra/' + cwd.slice(2))]; };
@@ -152,7 +150,10 @@
   C.pub = function (a) {
     var p = DATA.pubs[(parseInt(a[0], 10) || 0) - 1];
     if (!p) return [L('usage: pub 1..' + DATA.pubs.length)];
-    return [L('<span class="b">' + p.t + '</span>'), L('<span class="d">' + p.j + ', ' + p.y + '</span>'), GAP, L(p.a), GAP, L('doi: ' + ext(p.u, p.doi))];
+    var o = [L('<span class="b">' + p.t + '</span>'), L(esc(p.authors.join(' · '))), L('<span class="d">' + p.j + ', ' + p.y + '</span>')];
+    if (p.a) o.push(GAP, L(p.a));
+    if (p.doi) o.push(GAP, L('doi: ' + ext(p.u, esc(p.doi))));
+    return o;
   };
   C.bibtex = function (a) {
     var p = DATA.pubs[(parseInt(a[0], 10) || 0) - 1];
@@ -213,8 +214,8 @@
     if (!line) return;
     hist.push(line); hi = hist.length;
     var parts = line.split(/\s+/), name = parts.shift().toLowerCase();
-    if (NAV[name]) { await go(name); return; }
-    var fn = C[name];
+    if (Object.hasOwn(NAV, name)) { await go(name); return; }
+    var fn = Object.hasOwn(C, name) ? C[name] : null;
     if (!fn) {
       var sug = CMDS.filter(function (c) { return c.indexOf(name) === 0 || lev(c, name) <= 2; });
       put('<span class="e">command not found:</span> ' + esc(name) +
@@ -231,7 +232,6 @@
     busy = true;
     while (queue.length) { skip = false; await run(queue.shift()); }
     skip = false; busy = false;
-    inp.focus({ preventScroll: true });
   }
   function promptHtml() { return 'rupendra@home:<b>' + cwd + '</b>$'; }
   function setPrompt() {
@@ -243,17 +243,6 @@
    * Input
    *-----------------------------------------------------------*/
 
-  function complete() {
-    var parts = inp.value.split(/\s+/), last = parts[parts.length - 1], pool;
-    if (parts.length === 1) pool = CMDS;
-    else {
-      var d = listDir(cwd) || [];
-      pool = d.map(function (x) { return x.replace(/<[^>]*>/g, ''); });
-    }
-    var m = pool.filter(function (c) { return c.indexOf(last) === 0; });
-    if (m.length === 1) { parts[parts.length - 1] = m[0]; inp.value = parts.join(' ') + (parts.length === 1 ? ' ' : ''); ghost.textContent = ''; }
-    else if (m.length > 1) put('<span class="d">' + m.join('   ') + '</span>');
-  }
   var ghost = document.getElementById('ghost');
   function suggest() {
     var v = inp.value, parts = v.split(/\s+/), last = parts[parts.length - 1], pool;
@@ -268,32 +257,41 @@
   inp.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowRight' && inp.selectionStart === inp.value.length) { var s = suggest(); if (s) { e.preventDefault(); inp.value += s; suggest(); return; } }
     if (e.key === 'Enter') { var v = inp.value; inp.value = ''; ghost.textContent = ''; if (busy) skip = true; enqueue(v); return; }
-    if (e.key === 'Escape') { skip = true; return; }
+    if (e.key === 'Escape') {
+      skip = true;
+      if (toggle.offsetWidth) { setPromptOpen(false); toggle.focus(); }
+      return;
+    }
     if (e.key === 'ArrowUp') { e.preventDefault(); if (hist.length) { hi = Math.max(0, hi - 1); inp.value = hist[hi] || ''; } return; }
     if (e.key === 'ArrowDown') { e.preventDefault(); hi = Math.min(hist.length, hi + 1); inp.value = hist[hi] || ''; return; }
     if (e.key === 'l' && e.ctrlKey) { e.preventDefault(); live.innerHTML = ''; return; }
     if (e.key === 'c' && e.ctrlKey) { queue = []; skip = true; return; }
-    if (e.key === 'Tab') { e.preventDefault(); complete(); }
+  });
+  var toggle = document.getElementById('toggle-prompt');
+  function setPromptOpen(open) {
+    root.classList.toggle('prompt-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = open ? 'Hide terminal' : 'Terminal';
+    if (open) inp.focus({ preventScroll: true });
+  }
+  toggle.addEventListener('click', function () {
+    setPromptOpen(!root.classList.contains('prompt-open'));
   });
   out.addEventListener('click', function (e) {
     var a = e.target.closest('[data-cmd]');
-    if (a) { e.preventDefault(); if (busy) skip = true; enqueue(a.dataset.cmd); return; }
+    if (a) { e.preventDefault(); setPromptOpen(true); if (busy) skip = true; enqueue(a.dataset.cmd); return; }
     skip = true;
-    if (!window.getSelection().toString() && !e.target.closest('a, button, summary, input, textarea, canvas, pre')) inp.focus();
-  });
-  out.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' && e.target.dataset && e.target.dataset.cmd) enqueue(e.target.dataset.cmd);
   });
   document.addEventListener('keydown', function (e) {
     skip = true;
-    if (e.key === '/' && document.activeElement !== inp && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) { e.preventDefault(); inp.focus(); }
+    if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && document.activeElement !== inp && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) { e.preventDefault(); setPromptOpen(true); }
   }, true);
 
   var thm = document.getElementById('thm');
-  if (thm) thm.addEventListener('click', function () { enqueue('theme'); });
+  if (thm) thm.addEventListener('click', function () { setTheme((curTheme() + 1) % THEMES.length); });
 
   /*-------------------------------------------------------------
-   * Intro: the page command types itself, then the content prints
+   * Intro: animate the page command without moving the content
    *-----------------------------------------------------------*/
 
   function markSeen() {
@@ -306,26 +304,18 @@
   }
 
   async function intro() {
-    window.__t = 1;
     markSeen();
     var cmdEl = document.querySelector('.cmdline .cmd');
-    var blocks = [].slice.call(main.children);
     if (cmdEl) {
       var text = cmdEl.textContent;
       cmdEl.textContent = '';
-      for (var i = 0; i < text.length && !skip; i++) { cmdEl.textContent += text[i]; await sleep(45); }
+      for (var i = 0; i < text.length && !skip; i++) {
+        cmdEl.textContent += text[i];
+        await sleep(45);
+      }
       cmdEl.textContent = text;
-      await sleep(220);
     }
-    var base = Math.min(110, 3000 / Math.max(1, blocks.length));
-    for (var j = 0; j < blocks.length && !skip; j++) {
-      blocks[j].classList.add('shown');
-      out.scrollTop = out.scrollHeight;
-      await sleep(Math.max(40, Math.min(base * 1.6, base + blocks[j].textContent.length / 8)));
-    }
-    blocks.forEach(function (b) { b.classList.add('shown'); });
     root.classList.remove('anim');
-    if (skip) out.scrollTop = 0;
   }
 
   setPrompt();
@@ -338,12 +328,8 @@
     function tick() { var n = new Date(); if (clock) clock.textContent = days[n.getDay()] + ' ' + n.getDate() + ' ' + mons[n.getMonth()] + ' ' + pad(n.getHours()) + ':' + pad(n.getMinutes()); }
     tick(); setInterval(tick, 30000);
   })();
-  if (root.classList.contains('anim')) {
-    intro().then(function () { inp.focus({ preventScroll: true }); });
-  } else {
-    window.__t = 1;
-    markSeen();
-  }
+  if (root.classList.contains('anim')) intro();
+  else markSeen();
 
   /*-------------------------------------------------------------
    * BibTeX copy buttons
@@ -384,6 +370,24 @@
   var hovered = null;
   var running = false, inView = false, rafId = 0, lastT = 0, spawnClock = 0;
   var colors = readColors();
+  var paused = false, nominalRange = 0;
+  var pause = document.getElementById('pause');
+  var rangeSlider = document.getElementById('range');
+  var stats = document.getElementById('network-stats');
+  var addButton = document.getElementById('add-node');
+  var limit = 120;
+  pause.hidden = reduce;
+  pause.addEventListener('click', function () {
+    paused = !paused;
+    pause.textContent = paused ? 'Resume' : 'Pause';
+    if (paused) stop();
+    else if (inView) start();
+  });
+  rangeSlider.addEventListener('input', function () { rebuild(); draw(lastT); });
+  document.getElementById('reset').addEventListener('click', function () {
+    rangeSlider.value = '100';
+    seed(); draw(lastT);
+  });
 
   function readColors() {
     var cs = getComputedStyle(root);
@@ -402,12 +406,13 @@
     sink = makeNode(W * (0.35 + Math.random() * 0.3), H * (0.35 + Math.random() * 0.3));
     sink.sink = true;
     nodes.push(sink);
+    nominalRange = Math.sqrt((W * H) / nodes.length) * 1.65;
     rebuild();
   }
 
   /* Recompute radio links and, via BFS from the sink, each node's next hop and hop count. */
   function rebuild() {
-    var range = Math.sqrt((W * H) / nodes.length) * 1.65;
+    var range = nominalRange * Number(rangeSlider.value) / 100;
     nodes.forEach(function (n, i) { n.id = i; n.links = []; n.parent = null; n.hops = -1; });
     for (var i = 0; i < nodes.length; i++) {
       for (var j = i + 1; j < nodes.length; j++) {
@@ -420,6 +425,9 @@
       var n = queue.shift();
       n.links.forEach(function (m) { if (m.hops === -1) { m.hops = n.hops + 1; m.parent = n; queue.push(m); } });
     }
+    var connected = nodes.filter(function (n) { return n.hops > 0; }).length;
+    stats.textContent = connected + '/' + (nodes.length - 1) + ' connected · range ' + rangeSlider.value + '%';
+    addButton.disabled = nodes.length - 1 >= limit;
     packets = packets.filter(function (p) { return p.node.hops > 0; });
     packets.forEach(function (p) { p.next = p.node.parent; p.t = 0; });
   }
@@ -500,7 +508,7 @@
     stepPackets(dt); draw(t);
     rafId = requestAnimationFrame(frame);
   }
-  function start() { if (running || reduce) return; running = true; lastT = performance.now(); rafId = requestAnimationFrame(frame); }
+  function start() { if (running || paused || reduce) return; running = true; lastT = performance.now(); rafId = requestAnimationFrame(frame); }
   function stop() { running = false; cancelAnimationFrame(rafId); }
 
   var lastW = 0;
@@ -512,21 +520,40 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     seed(); draw(lastT);
   }
+  resize();
   if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
   else window.addEventListener('resize', resize);
 
-  canvas.addEventListener('pointermove', function (e) {
-    var r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, best = null, bd = 16;
-    nodes.forEach(function (n) { var d = Math.hypot(n.x - x, n.y - y); if (d < bd) { bd = d; best = n; } });
-    if (best !== hovered) { hovered = best; canvas.style.cursor = best ? 'pointer' : 'crosshair'; if (!running) draw(lastT); }
+  function nearest(x, y) {
+    var best = null, distance = 14;
+    nodes.forEach(function (n) {
+      var d = Math.hypot(n.x - x, n.y - y);
+      if (d < distance) { distance = d; best = n; }
+    });
+    return best;
+  }
+  function addSensor(x, y) {
+    if (nodes.length - 1 >= limit) return;
+    hovered = makeNode(x, y);
+    nodes.push(hovered);
+    rebuild(); draw(lastT);
+  }
+  addButton.addEventListener('click', function () {
+    addSensor(12 + Math.random() * (W - 24), 12 + Math.random() * (H - 24));
   });
-  canvas.addEventListener('pointerleave', function () { hovered = null; if (!running) draw(lastT); });
-  canvas.addEventListener('click', function (e) {
-    var r = canvas.getBoundingClientRect();
-    var n = makeNode(e.clientX - r.left, e.clientY - r.top);
-    nodes.push(n); rebuild();
-    if (n.hops > 0) packets.push({ node: n, next: n.parent, t: 0 });
+  canvas.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'touch') return;
+    hovered = nearest(e.offsetX, e.offsetY);
+    canvas.style.cursor = hovered ? 'pointer' : 'crosshair';
     if (!running) draw(lastT);
+  });
+  canvas.addEventListener('pointerleave', function (e) {
+    if (e.pointerType !== 'touch') { hovered = null; if (!running) draw(lastT); }
+  });
+  canvas.addEventListener('click', function (e) {
+    hovered = nearest(e.offsetX, e.offsetY);
+    if (hovered) draw(lastT);
+    else addSensor(e.offsetX, e.offsetY);
   });
 
   if ('IntersectionObserver' in window) {

@@ -1,0 +1,66 @@
+{
+  "_readme": "Hand-written additions to tools/publications.json (which fetch_pubs.py overwrites). 'notes' is keyed by DOI: 'label' is the short venue tag, 'summary' replaces the Crossref abstract, 'id' overrides the BibTeX key. 'manual' lists papers that are not on the ORCID record. 'hide' lists DOIs to leave off the site.",
+  "notes": {
+    "10.1016/j.array.2026.101407": {
+      "label": "Array",
+      "summary": "We examine how evaluation protocols and survey geometry affect reported accuracy and uncertainty in WiFi fingerprint localisation.",
+      "bib": {
+        "pages": "101407"
+      }
+    },
+    "10.1145/3715914": {
+      "label": "ACM TOSN",
+      "summary": "We combine angle of arrival (AoA) and received signal strength (RSSI) to locate sensors iteratively with a single beacon. Simulations and a field prototype test the method beyond the initial beacon’s radio range.",
+      "bib": {
+        "volume": "21",
+        "number": "2",
+        "pages": "1--33"
+      }
+    },
+    "10.1145/3665867": {
+      "label": "ACM TECS",
+      "summary": "We form sensor clusters in two stages and select each cluster head using its remaining energy, distances to the cluster centre and base station, and connectivity to other nodes. We evaluate the method in simulations and on a hardware prototype.",
+      "bib": {
+        "volume": "23",
+        "number": "4",
+        "pages": "1--27"
+      }
+    },
+    "10.1007/978-3-031-50385-6_1": {
+      "label": "ICWE",
+      "summary": "This work explores how a scheduler can match task priorities to cores with different performance and energy characteristics on an edge device.",
+      "bib": {
+        "publisher": "Springer Nature Switzerland",
+        "pages": "7--18"
+      }
+    },
+    "10.13052/jwe1540-9589.2262": {
+      "label": "JWE",
+      "summary": "Our scheduler assigns high-priority tasks to high-performance cores and other tasks to energy-efficient cores. In our tests, scheduling time for high-priority tasks improved by up to 16% compared with the Linux scheduler.",
+      "bib": {
+        "volume": "22",
+        "number": "6",
+        "pages": "871--888"
+      }
+    },
+    "10.13052/jwe1540-9589.2224": {
+      "label": "JWE",
+      "summary": "We use a random forest to estimate sensor positions from signal strength, then apply iterative multilateration to extend coverage. We test the approach in simulation and on a prototype.",
+      "bib": {
+        "volume": "22",
+        "number": "2",
+        "pages": "279--302"
+      }
+    },
+    "10.47164/ijngc.v12i4.312": {
+      "label": "IJNGC",
+      "summary": "We combine frequent browsing patterns with current clickstreams and filter recommendations by cost, brand and reviews when a system has little user history.",
+      "bib": {
+        "volume": "12",
+        "number": "4"
+      }
+    }
+  },
+  "manual": [],
+  "hide": []
+}

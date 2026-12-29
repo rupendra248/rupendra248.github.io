@@ -1,10 +1,11 @@
-/* Site behaviour: the page types itself in like a shell command, and the
+/* Site behaviour: the page command types itself in, and the
  * prompt at the bottom is live. Navigation is real links (tabs at the top,
  * and typed commands that open the matching page). Everything is
  * progressive enhancement: with JavaScript off the whole page is readable. */
 (function () {
   'use strict';
 
+  document.documentElement.classList.add('interactive');
   var DATA = /*DATA*/;
   var root = document.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -12,7 +13,6 @@
   var live = document.getElementById('live');
   var inp = document.getElementById('in');
   var psEl = document.getElementById('ps');
-  var main = document.getElementById('main');
   var ttl = document.getElementById('ttl');
   var cwd = '~', hist = [], hi = -1, busy = false, skip = false, queue = [];
 
@@ -58,12 +58,12 @@
     d.className = 'ln ' + (cls || '');
     d.innerHTML = html;
     live.appendChild(d);
-    out.scrollTop = out.scrollHeight;
+    if (document.activeElement === inp) out.scrollTop = out.scrollHeight;
     return d;
   }
   function L(h, c) { return { h: h, c: c || '' }; }
   var GAP = { gap: 1 };
-  function cmd(c, label) { return '<a data-cmd="' + c + '" tabindex="0">' + (label || c) + '</a>'; }
+  function cmd(c, label) { return '<button type="button" data-cmd="' + c + '">' + (label || c) + '</button>'; }
   function ext(u, t) { return '<a href="' + u + '" target="_blank" rel="noopener">' + (t || u) + '</a>'; }
   function KV(rows) {
     return L('<dl class="kv">' + rows.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('') + '</dl>');
@@ -89,9 +89,7 @@
    * Commands that print in place
    *-----------------------------------------------------------*/
 
-  function bib(p) {
-    return [L('@' + p.type + '{' + p.id + ',\n  title = {' + p.t + '},\n  author = {Hada, Rupendra Pratap Singh and Srivastava, Abhishek},\n  ' + p.key + ' = {' + p.j + '},\n  year = {' + p.y + '}\n}')];
-  }
+  function bib(p) { return [L(esc(p.bib))]; }
   function listDir(d) {
     if (d === '~') {
       return Object.keys(FILES).map(function (f) { return '<span>' + f + '</span>'; })
@@ -120,7 +118,7 @@
     ];
   };
   C.neofetch = function () {
-    return [L('<pre class="art">  ____  _   _        <span class="a">rupendra</span>@<span class="a">home</span>\n |  _ \\| | | |       ----------------\n | |_) | |_| |       <span class="a">role</span>      Assistant Professor\n |  _ &lt;|  _  |       <span class="a">next</span>      Postdoc, UFRJ, Brazil\n |_| \\_\\_| |_|       <span class="a">degree</span>    PhD, IIT Indore, 2025\n                     <span class="a">focus</span>     WSN, edge ML, scheduling\n                     <span class="a">kernel</span>    Linux CFS, big.LITTLE\n                     <span class="a">location</span>  Gurugram, India\n                     <span class="a">shell</span>     zsh 5.9</pre>')];
+    return [L('<pre class="art">  ____  _   _        <span class="a">rupendra</span>@<span class="a">home</span>\n |  _ \\| | | |       ----------------\n | |_) | |_| |       <span class="a">role</span>      ' + esc(DATA.role) + '\n |  _ &lt;|  _  |       <span class="a">institute</span> COPPE/UFRJ\n |_| \\_\\_| |_|       <span class="a">degree</span>    PhD, IIT Indore, 2025\n                     <span class="a">focus</span>     WSN, edge ML, scheduling\n                     <span class="a">kernel</span>    Linux CFS, big.LITTLE\n                     <span class="a">location</span>  ' + esc(DATA.location) + '\n                     <span class="a">shell</span>     zsh 5.9</pre>')];
   };
   C.date = function () { return [L(new Date().toString())]; };
   C.pwd = function () { return [L(cwd === '~' ? '/home/rupendra' : '/home/rupendra/' + cwd.slice(2))]; };
@@ -152,7 +150,10 @@
   C.pub = function (a) {
     var p = DATA.pubs[(parseInt(a[0], 10) || 0) - 1];
     if (!p) return [L('usage: pub 1..' + DATA.pubs.length)];
-    return [L('<span class="b">' + p.t + '</span>'), L('<span class="d">' + p.j + ', ' + p.y + '</span>'), GAP, L(p.a), GAP, L('doi: ' + ext(p.u, p.doi))];
+    var o = [L('<span class="b">' + p.t + '</span>'), L(esc(p.authors.join(' · '))), L('<span class="d">' + p.j + ', ' + p.y + '</span>')];
+    if (p.a) o.push(GAP, L(p.a));
+    if (p.doi) o.push(GAP, L('doi: ' + ext(p.u, esc(p.doi))));
+    return o;
   };
   C.bibtex = function (a) {
     var p = DATA.pubs[(parseInt(a[0], 10) || 0) - 1];
@@ -213,8 +214,8 @@
     if (!line) return;
     hist.push(line); hi = hist.length;
     var parts = line.split(/\s+/), name = parts.shift().toLowerCase();
-    if (NAV[name]) { await go(name); return; }
-    var fn = C[name];
+    if (Object.hasOwn(NAV, name)) { await go(name); return; }
+    var fn = Object.hasOwn(C, name) ? C[name] : null;
     if (!fn) {
       var sug = CMDS.filter(function (c) { return c.indexOf(name) === 0 || lev(c, name) <= 2; });
       put('<span class="e">command not found:</span> ' + esc(name) +
@@ -231,7 +232,6 @@
     busy = true;
     while (queue.length) { skip = false; await run(queue.shift()); }
     skip = false; busy = false;
-    inp.focus({ preventScroll: true });
   }
   function promptHtml() { return 'rupendra@home:<b>' + cwd + '</b>$'; }
   function setPrompt() {
@@ -243,17 +243,6 @@
    * Input
    *-----------------------------------------------------------*/
 
-  function complete() {
-    var parts = inp.value.split(/\s+/), last = parts[parts.length - 1], pool;
-    if (parts.length === 1) pool = CMDS;
-    else {
-      var d = listDir(cwd) || [];
-      pool = d.map(function (x) { return x.replace(/<[^>]*>/g, ''); });
-    }
-    var m = pool.filter(function (c) { return c.indexOf(last) === 0; });
-    if (m.length === 1) { parts[parts.length - 1] = m[0]; inp.value = parts.join(' ') + (parts.length === 1 ? ' ' : ''); ghost.textContent = ''; }
-    else if (m.length > 1) put('<span class="d">' + m.join('   ') + '</span>');
-  }
   var ghost = document.getElementById('ghost');
   function suggest() {
     var v = inp.value, parts = v.split(/\s+/), last = parts[parts.length - 1], pool;
@@ -268,32 +257,41 @@
   inp.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowRight' && inp.selectionStart === inp.value.length) { var s = suggest(); if (s) { e.preventDefault(); inp.value += s; suggest(); return; } }
     if (e.key === 'Enter') { var v = inp.value; inp.value = ''; ghost.textContent = ''; if (busy) skip = true; enqueue(v); return; }
-    if (e.key === 'Escape') { skip = true; return; }
+    if (e.key === 'Escape') {
+      skip = true;
+      if (toggle.offsetWidth) { setPromptOpen(false); toggle.focus(); }
+      return;
+    }
     if (e.key === 'ArrowUp') { e.preventDefault(); if (hist.length) { hi = Math.max(0, hi - 1); inp.value = hist[hi] || ''; } return; }
     if (e.key === 'ArrowDown') { e.preventDefault(); hi = Math.min(hist.length, hi + 1); inp.value = hist[hi] || ''; return; }
     if (e.key === 'l' && e.ctrlKey) { e.preventDefault(); live.innerHTML = ''; return; }
     if (e.key === 'c' && e.ctrlKey) { queue = []; skip = true; return; }
-    if (e.key === 'Tab') { e.preventDefault(); complete(); }
+  });
+  var toggle = document.getElementById('toggle-prompt');
+  function setPromptOpen(open) {
+    root.classList.toggle('prompt-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = open ? 'Hide terminal' : 'Terminal';
+    if (open) inp.focus({ preventScroll: true });
+  }
+  toggle.addEventListener('click', function () {
+    setPromptOpen(!root.classList.contains('prompt-open'));
   });
   out.addEventListener('click', function (e) {
     var a = e.target.closest('[data-cmd]');
-    if (a) { e.preventDefault(); if (busy) skip = true; enqueue(a.dataset.cmd); return; }
+    if (a) { e.preventDefault(); setPromptOpen(true); if (busy) skip = true; enqueue(a.dataset.cmd); return; }
     skip = true;
-    if (!window.getSelection().toString() && !e.target.closest('a, button, summary, input, textarea, canvas, pre')) inp.focus();
-  });
-  out.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' && e.target.dataset && e.target.dataset.cmd) enqueue(e.target.dataset.cmd);
   });
   document.addEventListener('keydown', function (e) {
     skip = true;
-    if (e.key === '/' && document.activeElement !== inp && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) { e.preventDefault(); inp.focus(); }
+    if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && document.activeElement !== inp && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) { e.preventDefault(); setPromptOpen(true); }
   }, true);
 
   var thm = document.getElementById('thm');
-  if (thm) thm.addEventListener('click', function () { enqueue('theme'); });
+  if (thm) thm.addEventListener('click', function () { setTheme((curTheme() + 1) % THEMES.length); });
 
   /*-------------------------------------------------------------
-   * Intro: the page command types itself, then the content prints
+   * Intro: animate the page command without moving the content
    *-----------------------------------------------------------*/
 
   function markSeen() {
@@ -306,26 +304,18 @@
   }
 
   async function intro() {
-    window.__t = 1;
     markSeen();
     var cmdEl = document.querySelector('.cmdline .cmd');
-    var blocks = [].slice.call(main.children);
     if (cmdEl) {
       var text = cmdEl.textContent;
       cmdEl.textContent = '';
-      for (var i = 0; i < text.length && !skip; i++) { cmdEl.textContent += text[i]; await sleep(45); }
+      for (var i = 0; i < text.length && !skip; i++) {
+        cmdEl.textContent += text[i];
+        await sleep(45);
+      }
       cmdEl.textContent = text;
-      await sleep(220);
     }
-    var base = Math.min(110, 3000 / Math.max(1, blocks.length));
-    for (var j = 0; j < blocks.length && !skip; j++) {
-      blocks[j].classList.add('shown');
-      out.scrollTop = out.scrollHeight;
-      await sleep(Math.max(40, Math.min(base * 1.6, base + blocks[j].textContent.length / 8)));
-    }
-    blocks.forEach(function (b) { b.classList.add('shown'); });
     root.classList.remove('anim');
-    if (skip) out.scrollTop = 0;
   }
 
   setPrompt();
@@ -338,12 +328,8 @@
     function tick() { var n = new Date(); if (clock) clock.textContent = days[n.getDay()] + ' ' + n.getDate() + ' ' + mons[n.getMonth()] + ' ' + pad(n.getHours()) + ':' + pad(n.getMinutes()); }
     tick(); setInterval(tick, 30000);
   })();
-  if (root.classList.contains('anim')) {
-    intro().then(function () { inp.focus({ preventScroll: true }); });
-  } else {
-    window.__t = 1;
-    markSeen();
-  }
+  if (root.classList.contains('anim')) intro();
+  else markSeen();
 
   /*-------------------------------------------------------------
    * BibTeX copy buttons
@@ -384,6 +370,24 @@
   var hovered = null;
   var running = false, inView = false, rafId = 0, lastT = 0, spawnClock = 0;
   var colors = readColors();
+  var paused = false, nominalRange = 0;
+  var pause = document.getElementById('pause');
+  var rangeSlider = document.getElementById('range');
+  var stats = document.getElementById('network-stats');
+  var addButton = document.getElementById('add-node');
+  var limit = 120;
+  pause.hidden = reduce;
+  pause.addEventListener('click', function () {
+    paused = !paused;
+    pause.textContent = paused ? 'Resume' : 'Pause';
+    if (paused) stop();
+    else if (inView) start();
+  });
+  rangeSlider.addEventListener('input', function () { rebuild(); draw(lastT); });
+  document.getElementById('reset').addEventListener('click', function () {
+    rangeSlider.value = '100';
+    seed(); draw(lastT);
+  });
 
   function readColors() {
     var cs = getComputedStyle(root);
@@ -402,12 +406,13 @@
     sink = makeNode(W * (0.35 + Math.random() * 0.3), H * (0.35 + Math.random() * 0.3));
     sink.sink = true;
     nodes.push(sink);
+    nominalRange = Math.sqrt((W * H) / nodes.length) * 1.65;
     rebuild();
   }
 
   /* Recompute radio links and, via BFS from the sink, each node's next hop and hop count. */
   function rebuild() {
-    var range = Math.sqrt((W * H) / nodes.length) * 1.65;
+    var range = nominalRange * Number(rangeSlider.value) / 100;
     nodes.forEach(function (n, i) { n.id = i; n.links = []; n.parent = null; n.hops = -1; });
     for (var i = 0; i < nodes.length; i++) {
       for (var j = i + 1; j < nodes.length; j++) {
@@ -420,6 +425,9 @@
       var n = queue.shift();
       n.links.forEach(function (m) { if (m.hops === -1) { m.hops = n.hops + 1; m.parent = n; queue.push(m); } });
     }
+    var connected = nodes.filter(function (n) { return n.hops > 0; }).length;
+    stats.textContent = connected + '/' + (nodes.length - 1) + ' connected · range ' + rangeSlider.value + '%';
+    addButton.disabled = nodes.length - 1 >= limit;
     packets = packets.filter(function (p) { return p.node.hops > 0; });
     packets.forEach(function (p) { p.next = p.node.parent; p.t = 0; });
   }
@@ -500,7 +508,7 @@
     stepPackets(dt); draw(t);
     rafId = requestAnimationFrame(frame);
   }
-  function start() { if (running || reduce) return; running = true; lastT = performance.now(); rafId = requestAnimationFrame(frame); }
+  function start() { if (running || paused || reduce) return; running = true; lastT = performance.now(); rafId = requestAnimationFrame(frame); }
   function stop() { running = false; cancelAnimationFrame(rafId); }
 
   var lastW = 0;
@@ -512,21 +520,40 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     seed(); draw(lastT);
   }
+  resize();
   if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
   else window.addEventListener('resize', resize);
 
-  canvas.addEventListener('pointermove', function (e) {
-    var r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, best = null, bd = 16;
-    nodes.forEach(function (n) { var d = Math.hypot(n.x - x, n.y - y); if (d < bd) { bd = d; best = n; } });
-    if (best !== hovered) { hovered = best; canvas.style.cursor = best ? 'pointer' : 'crosshair'; if (!running) draw(lastT); }
+  function nearest(x, y) {
+    var best = null, distance = 14;
+    nodes.forEach(function (n) {
+      var d = Math.hypot(n.x - x, n.y - y);
+      if (d < distance) { distance = d; best = n; }
+    });
+    return best;
+  }
+  function addSensor(x, y) {
+    if (nodes.length - 1 >= limit) return;
+    hovered = makeNode(x, y);
+    nodes.push(hovered);
+    rebuild(); draw(lastT);
+  }
+  addButton.addEventListener('click', function () {
+    addSensor(12 + Math.random() * (W - 24), 12 + Math.random() * (H - 24));
   });
-  canvas.addEventListener('pointerleave', function () { hovered = null; if (!running) draw(lastT); });
-  canvas.addEventListener('click', function (e) {
-    var r = canvas.getBoundingClientRect();
-    var n = makeNode(e.clientX - r.left, e.clientY - r.top);
-    nodes.push(n); rebuild();
-    if (n.hops > 0) packets.push({ node: n, next: n.parent, t: 0 });
+  canvas.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'touch') return;
+    hovered = nearest(e.offsetX, e.offsetY);
+    canvas.style.cursor = hovered ? 'pointer' : 'crosshair';
     if (!running) draw(lastT);
+  });
+  canvas.addEventListener('pointerleave', function (e) {
+    if (e.pointerType !== 'touch') { hovered = null; if (!running) draw(lastT); }
+  });
+  canvas.addEventListener('click', function (e) {
+    hovered = nearest(e.offsetX, e.offsetY);
+    if (hovered) draw(lastT);
+    else addSensor(e.offsetX, e.offsetY);
   });
 
   if ('IntersectionObserver' in window) {

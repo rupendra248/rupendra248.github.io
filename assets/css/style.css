@@ -1,8 +1,6 @@
 /*==============================================================
  * Rupendra Pratap Singh Hada
- * The whole site is a terminal window. Every page is a command
- * (cat about.md, cat cv.txt, ...); its content prints line by
- * line, then the prompt stays live for further commands.
+ * The whole site is a terminal window with a live command prompt.
  *==============================================================*/
 
 :root {
@@ -12,7 +10,7 @@
   --bg: #1B1A17;
   --chrome: #26241F;
   --fg: #F2E6C9;
-  --dim: #948C75;
+  --dim: #B3A98F;
   --acc: #FFB000;
   --ok: #7EE787;
   --lnk: #8ECBFF;
@@ -26,7 +24,7 @@
   --bg: #06100A;
   --chrome: #0B1A11;
   --fg: #BFF7CF;
-  --dim: #5F9A74;
+  --dim: #83B893;
   --acc: #3DFF7A;
   --ok: #3DFF7A;
   --lnk: #7FF0C0;
@@ -39,7 +37,7 @@
   --bg: #F4F1E8;
   --chrome: #E6E2D4;
   --fg: #25231D;
-  --dim: #6E6858;
+  --dim: #615B4D;
   --acc: #8F5400;
   --ok: #1F7A35;
   --lnk: #1A4FB0;
@@ -80,7 +78,15 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   outline: 2px solid var(--acc);
   outline-offset: 2px;
 }
-a[data-cmd] { color: var(--acc); cursor: pointer; text-decoration: underline dotted; }
+button[data-cmd] {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--acc);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline dotted;
+}
 
 .skip-link { position: absolute; left: -9999px; top: 0; background: var(--acc); color: var(--bg); padding: 0.6rem 1rem; z-index: 100; }
 .skip-link:focus { left: 0; }
@@ -92,7 +98,7 @@ a[data-cmd] { color: var(--acc); cursor: pointer; text-decoration: underline dot
 .win {
   max-width: 62rem;
   height: calc(100dvh - clamp(0px, 6vh, 56px));
-  min-height: 30rem;
+  min-height: min(30rem, 100dvh);
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -140,10 +146,9 @@ a[data-cmd] { color: var(--acc); cursor: pointer; text-decoration: underline dot
   background: var(--chrome);
   border-bottom: 1px solid var(--line);
   flex: none;
-  overflow-x: auto;
-  scrollbar-width: none;
+  flex-wrap: wrap;
 }
-.tabs::-webkit-scrollbar { display: none; }
+
 .tabs a { color: var(--dim); text-decoration: none; font-size: 0.82rem; white-space: nowrap; padding: 0.1rem 0; border-bottom: 2px solid transparent; }
 .tabs a::before { content: "./"; opacity: 0.6; }
 .tabs a:hover { color: var(--acc); }
@@ -156,7 +161,7 @@ a[data-cmd] { color: var(--acc); cursor: pointer; text-decoration: underline dot
   padding: 1rem clamp(0.9rem, 3vw, 1.7rem) 0.5rem;
   scrollbar-width: thin;
   scrollbar-color: var(--line) transparent;
-  cursor: text;
+
 }
 
 .row {
@@ -174,7 +179,6 @@ a[data-cmd] { color: var(--acc); cursor: pointer; text-decoration: underline dot
   min-width: 0;
   background: transparent;
   border: 0;
-  outline: 0;
   color: var(--fg);
   font: inherit;
   caret-color: var(--acc);
@@ -301,10 +305,6 @@ form.contact { display: grid; gap: 0.7rem; max-width: 36rem; margin-top: 0.7rem;
 .foot a { color: var(--dim); }
 .foot a:hover { color: var(--acc); }
 
-/* Typed-in blocks stay hidden only while the intro animation runs */
-html.anim main > *:not(.shown) { display: none; }
-html.anim .tail:not(.shown) { display: none; }
-
 #live .ln, #live .kv { }
 pre.art { background: none; border: 0; padding: 0; color: var(--acc); line-height: 1.15; margin: 0; }
 
@@ -328,7 +328,7 @@ body.plain .ln { }
 @media print {
   body { background: #fff; padding: 0; }
   .win { height: auto; border: 0; box-shadow: none; background: #fff; color: #000; }
-  .bar, .tabs, .row, .tip { display: none; }
+  .bar, .tabs, .row, .tip, .status, .ln, .foot, #live, .skip-link { display: none !important; }
   #out { overflow: visible; }
   :root { --fg: #000; --acc: #000; --dim: #444; --lnk: #000; --line: #999; --chrome: #fff; --bg: #fff; }
 }
@@ -379,11 +379,6 @@ a:hover { text-decoration-style: solid; }
 .plate:hover { border-color: var(--acc); }
 .tabs a { transition: color 0.15s, border-color 0.15s; }
 
-/* Home: identity card beside a logo */
-.hero { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 2.2rem; align-items: center; margin-top: 1.1rem; padding: 0.8rem 1.1rem; border: 1px dashed var(--line); border-radius: 6px; background: color-mix(in srgb, var(--chrome) 55%, transparent); }
-.hero .logo { margin: 0; font-size: 1.2rem; line-height: 1.12; }
-.hero .kv { margin-top: 0; grid-template-columns: 6rem minmax(0, 1fr); gap: 0.05rem 1rem; font-size: 0.9rem; }
-
 html.crt .win::after {
   content: "";
   position: absolute;
@@ -398,12 +393,97 @@ html.crt h1.t1, html.crt .a { text-shadow: 0 0 10px color-mix(in srgb, var(--acc
 @media (max-width: 640px) {
   .status .sm { display: none; }
   .status .sr { flex: 1; justify-content: flex-end; }
-  .hero { grid-template-columns: minmax(0, 1fr); }
-  .hero .logo { display: none; }
   #in, .ghost { font-size: 16px; }
   .item { margin-left: 0; padding-left: 0.6rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .tally div:hover { transform: none; }
+}
+
+/* Biography and reading layout */
+main { overflow-wrap: anywhere; }
+main p, main dd, details > div, figcaption, .cv-papers article {
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+main .btn, main .chips, main .d, .foot, .cv-papers article a { font-family: var(--mono); }
+main .kv .d { font: inherit; }
+main .lede { font-size: 1.16rem; max-width: 63ch; margin-top: 1.2rem; }
+.profile { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.profile img { width: clamp(9rem, 18vw, 12rem); height: auto; border-radius: 6px; border: 1px solid var(--line); }
+.profile h1 { margin-top: .35rem; }
+.profile + .lede { border-left: 2px solid var(--acc); padding-left: 1rem; }
+.profile + .lede::before { content: none; }
+.actions, .controls { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+.actions .btn, .controls .btn { margin: 0; font-size: .9rem; padding: .35rem .7rem; }
+.controls { font-size: .84rem; }
+.controls label { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.controls input { accent-color: var(--acc); }
+.controls output { color: var(--ok); }
+.controls .btn:disabled { opacity: .6; cursor: default; }
+.btn[hidden], #toggle-prompt, .print-only { display: none; }
+.cv-papers article { margin: .85rem 0; }
+.cv-papers article a { font-size: .88rem; }
+html:not(.interactive) :is(.row, .status, .simulation, .hd:has(+ .simulation), #thm) { display: none; }
+#in:focus-visible { outline: 1px dashed var(--acc); outline-offset: 2px; }
+#main:focus { outline: none; }
+#main:focus-visible { outline: 1px solid var(--acc); }
+@media screen and (max-width: 640px) {
+  .tabs { gap: 0 .9rem; padding: .12rem .85rem; justify-content: space-between; }
+  .tabs a { padding: .5rem 0; font-size: .86rem; }
+  .tabs a::before { content: none; }
+  .bar button { padding: .3rem .55rem; }
+  .bar .ttl { font-size: .74rem; }
+  .profile { display: block; position: relative; }
+  .profile img { position: absolute; top: 0; right: 0; width: 20vw; height: 20vw; object-fit: cover; object-position: center 28%; border-radius: 50%; }
+  .profile h1 { font-size: clamp(1.25rem, 6.6vw, 2.35rem); padding-right: 21vw; }
+  .profile p { margin-top: 1rem; }
+  .actions { gap: .4rem; }
+  .actions .btn { font-size: .82rem; padding: .55rem .48rem; }
+  .actions .btn::before, .actions .btn::after { content: none; }
+  .row, .status .sl, #login { display: none; }
+  .prompt-open .row { display: flex; }
+  #toggle-prompt { display: block; color: var(--ok); font: inherit; font-size: .88rem; padding: .4rem .25rem; border: none; background: transparent; }
+  #toggle-prompt::before { content: ">_ "; }
+  .tally { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .field { min-width: 0; }
+  .field input, .field textarea { font-size: 16px; min-width: 0; }
+  .controls .btn, summary { min-height: 2.5rem; }
+  .cmdline { font-size: .8rem; }
+}
+@media screen and (max-width: 560px) {
+  .tabs { display: grid; grid-template-columns: repeat(4, auto); column-gap: .35rem; }
+  .tabs a { text-align: center; }
+}
+@media screen and (max-width: 355px) {
+  .tabs a { font-size: .76rem; }
+  .tabs { padding-inline: .55rem; }
+  .actions .btn { font-size: .76rem; padding-inline: .3rem; }
+}
+
+/* The downloadable PDF is a print of resume.html. */
+@media print {
+  @page { size: A4; margin: 16mm 17mm; }
+  html, body, .win, #out { display: block; height: auto; max-width: none; overflow: visible; padding: 0; }
+  html[class], html { --fg: #152334; --dim: #34475b; --acc: #0c5a62; --lnk: #0c5a62; --line: #849999; }
+  .print-only { display: block; }
+  main:has(.print-only) > :is(.t1, .lede, p:has([download])) { display: none; }
+  body, main p, main dd, main .kv .d, .cv-papers article, .cv-papers article a { font: 10pt/1.32 Arial, sans-serif; }
+  main p { max-width: none; }
+  .cv-name { font: bold 23pt Georgia, serif; margin: 0; }
+  .print-only p { margin: 4pt 0 16pt; }
+  .kv { grid-template-columns: 88pt 1fr; gap: 5pt 12pt; margin-top: 5pt; }
+  .kv dt { font-size: 9pt; font-weight: 600; }
+  .kv dd, .cv-papers article { break-inside: avoid; }
+  h2.hd { font: bold 14pt Georgia, serif; break-after: avoid; margin-top: 10pt; }
+  h2.hd::before, h1.t1::after, html.crt .win::after { content: none; }
+  h2.hd::after { border-top-style: solid; }
+  .cv-papers { break-before: page; }
+  .cv-papers h2 { margin-top: 0; }
+  .cv-papers + h2 ~ .kv { gap: 4pt 12pt; }
+  .cv-papers article { margin: 5pt 0; font-size: 9.5pt; }
+  .cv-papers article a { font-size: 9pt; }
+  a { text-decoration: none; }
 }
