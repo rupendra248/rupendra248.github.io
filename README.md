@@ -10,7 +10,7 @@ Live at [rupendra248.github.io](https://rupendra248.github.io/).
 
 | Page | Contents |
 |---|---|
-| `index.html` | Research profile, latest publications and interactive sensor network |
+| `index.html` | Research profile, research themes, latest publications and an interactive sensor illustration |
 | `about.html` | Biography, interests, details |
 | `research.html` | Ongoing projects and illustrated studies linked to papers |
 | `publications.html` | Peer-reviewed papers with summaries, BibTeX and DOIs |
@@ -20,38 +20,44 @@ Live at [rupendra248.github.io](https://rupendra248.github.io/).
 
 ## Design
 
-Each page types its opening command on the first visit in a session. Content appears
-immediately. On phones, tap Terminal to open the prompt. On a keyboard, press `/`
-to focus the prompt. Try `help`, `pub 1`, `bibtex 1` or `theme`.
+The site is seven hand-edited static pages that share `assets/canopy.css` and
+`assets/canopy.js`. It uses system fonts and has no framework or build step.
 
-The homepage simulation uses minimum-hop routing. Change the radio range or add
-sensors to explore connectivity. Reduced motion keeps the diagram still. Without
-JavaScript, the academic content and all navigation links remain available.
+- `canopy.js` draws the landscape behind each page on a canvas. The scene changes
+  from sunset to night as the page scrolls. Mist, birds and fireflies move; the
+  "Pause motion" button stops them, and the choice is remembered between pages.
+- The home page illustration compares rotating the leader among seven sensors
+  with keeping one fixed leader, and counts the rounds each network lasts.
+- `canopy.css` adds the icons beside the CV, email and profile links by matching
+  the link address, so a new link to the same service gets its icon automatically.
+- Each paper on `publications.html` has its own address,
+  `publications.html#<BibTeX key>`. Opening one highlights the paper and shows
+  its summary. The home page paper titles link to these addresses.
 
-## Build
+## Editing
 
-Run these commands from the repository root. The first command refreshes the
-publication data over the network. Skip it to rebuild from the saved records.
+Edit the HTML files directly, then check the script with
+`node --check assets/canopy.js` if you changed it.
 
-```sh
-python3 tools/fetch_pubs.py
-python3 tools/build.py tools
-node --check assets/js/site.js
-```
+When a paper is published, add it in four places: the entry on
+`publications.html` (its `id` is the BibTeX key), the paper list on `index.html`,
+the list on `resume.html`, and the structured data block in the head of
+`publications.html`. Update the counts on the home page and the publications
+heading, and the `lastmod` dates in `sitemap.xml`.
 
-- `tools/build.py` generates the seven pages and the terminal data. Edit the source
-  functions for page content. Page heads retain metadata, fonts and analytics.
-- `tools/publications.json` stores the ORCID list with Crossref metadata and
-  dated OpenAlex citation counts. Add published works to ORCID first.
-- `tools/pub_notes.json` stores DOI-specific summaries, venue labels and BibTeX
-  fields. The research galleries in `WORKS` reference these records by DOI.
-- `tools/site.js.tpl` and `assets/css/style.css` control interaction and layout.
-  The site uses IBM Plex Mono and IBM Plex Sans. The contact form posts to Formspree.
+Every page head carries the Google Analytics tag, a canonical address and
+link-preview tags. The home, About and Publications pages also carry structured
+data for search engines. The contact form posts to Formspree.
 
-## Refresh the downloadable CV
+## Earlier design tools
 
-After changing appointments or publications, rebuild the pages and open
-`resume.html` in Chrome. Print to PDF on A4 with default margins, scale 100%,
-and browser headers and footers disabled. The print stylesheet removes the
-terminal frame and adds the name and contact links. Check page breaks and DOI
-links before saving to `assets/resume/Rupendra_CV.pdf`.
+`tools/` generated the previous terminal-style design. Do not run
+`tools/build.py` here: it overwrites the seven pages with that design.
+`tools/fetch_pubs.py` still refreshes `tools/publications.json` with Crossref
+metadata and OpenAlex citation counts, which helps when updating citation
+counts by hand.
+
+## Downloadable CV
+
+`assets/resume/Rupendra_CV.pdf` is compiled from the LaTeX CV, which is kept
+outside this repository. Replace the file to update it.
