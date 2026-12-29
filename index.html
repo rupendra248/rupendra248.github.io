@@ -48,7 +48,7 @@ gtag('config', 'G-PG6XPCJNNG');
 <a class="cta" href="publications.html">Publications →</a>
 </div>
 </div>
-<svg id="forest" viewBox="0 0 600 294" role="img" aria-label="Seven sensors relay readings to a base station through one leader."></svg>
+<svg id="forest" tabindex="-1" viewBox="0 0 600 294" role="img" aria-label="Seven sensors relay readings to a base station through one leader."></svg>
 </div></div>
 </section>
 <div class="band-bg">
@@ -64,6 +64,7 @@ gtag('config', 'G-PG6XPCJNNG');
 <div class="life-row" data-mode="rotate"><span>Rotating</span><span class="ticks" aria-hidden="true"></span><span class="count"></span></div>
 <div class="life-row" data-mode="fixed"><span>Fixed</span><span class="ticks" aria-hidden="true"></span><span class="count"></span></div>
 </div>
+<a class="demo-help" href="#network">How does it work? ↓</a>
 </div>
 </div>
 </div>
@@ -75,39 +76,33 @@ gtag('config', 'G-PG6XPCJNNG');
 <div><b>3</b><span>Academic fellowships</span></div>
 </div>
 </section>
-<section class="bodypart" id="network">
-<div class="inner feature"><div><div class="mono eyebrow">01 &nbsp; / &nbsp; Wireless sensing</div><h2>Who speaks<br><em>for the forest?</em></h2></div>
-<div><p>Sending readings to a distant base station takes more energy than sending them to a neighbour. If the same sensor always makes that longer transmission, its battery can run out first.</p>
-<p>The illustration hands the job to the sensor with the most battery power, or keeps one leader for comparison. In our research, we also consider how many neighbours each sensor can reach and how far it sits from the centre of its group and the base station.</p>
-<a class="textlink" href="https://doi.org/10.1145/3665867" target="_blank" rel="noopener">Read the ACM TECS paper ↗</a></div></div>
-</section>
-<section class="bodypart" id="research">
-<div class="inner themes">
-<div class="spread paper-head"><div><div class="mono eyebrow">02 &nbsp; / &nbsp; Research</div><h2>Three lines of work</h2></div><a class="textlink" href="research.html">All research →</a></div>
-<div class="cards">
-<article class="card"><div class="plate"><img src="assets/img/home/field-trial.webp" width="840" height="560" loading="lazy" decoding="async" alt="Anchor nodes and a sensor node marked on an open field during a trial."></div>
-<div class="mono">Localisation</div><h3>Finding sensors without GPS</h3>
-<p>My doctoral work located sensors from radio signals alone, using signal strength, angle of arrival and iterative multilateration. We tested it in simulation and in the field.</p>
-<a class="textlink" href="https://doi.org/10.1145/3715914" target="_blank" rel="noopener">Read the ACM TOSN paper ↗</a></article>
-<article class="card"><div class="plate"><img src="assets/img/home/prototype.webp" width="840" height="560" loading="lazy" decoding="async" alt="Sensor prototype with radio, GPS module and Arduino board on a breadboard."></div>
-<div class="mono">Energy</div><h3>Networks that last longer</h3>
-<p>Clusters pick their head by remaining energy, distance and connectivity, so no single battery drains first. Evaluated in simulation and on a hardware prototype.</p>
-<a class="textlink" href="research.html">Figures and details →</a></article>
-<article class="card"><div class="plate dark"><svg viewBox="0 0 600 400" role="img" aria-label="Three sensors compress their readings before sending them to a shared learning model."><g fill="none" stroke="#efd18e" stroke-width="2"><g opacity=".45"><circle cx="486" cy="200" r="46"/><circle cx="486" cy="200" r="78" stroke-dasharray="4 6"/></g><g stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5"><path d="M92 88l9-17 9 30 9-37 9 44 9-27 9 16 9-22 9 26 9-19 9 12 9-6"/><path d="M92 200l9 13 9-26 9 32 9-41 9 39 9-23 9 13 9-21 9 25 9-13 9 2"/><path d="M92 312l9-12 9 23 9-35 9 37 9-30 9 24 9-13 9 19 9-22 9 13 9-4"/></g><g stroke-width="5" stroke-linecap="round"><path d="M262 76v24M276 82v12M290 79v18"/><path d="M262 188v24M276 194v12M290 191v18"/><path d="M262 300v24M276 306v12M290 303v18"/></g><path d="M312 88L462 188M312 200H452M312 312L462 212" stroke-dasharray="5 6"/></g><g fill="#0a2624" stroke="#ffe7a1" stroke-width="2.5"><circle cx="58" cy="88" r="17"/><circle cx="58" cy="200" r="17"/><circle cx="58" cy="312" r="17"/></g><path d="M486 174l26 26-26 26-26-26z" fill="#ffe091"/><g font-family="Menlo,Consolas,monospace" font-size="20" fill="#fff3cc" text-anchor="middle"><text x="146" y="378">Readings</text><text x="286" y="378">Compressed</text><text x="486" y="318">Model</text></g></svg></div>
-<div class="mono">EcoSustain · Current</div><h3>Learning from compressed data</h3>
-<p>At COPPE, Federal University of Rio de Janeiro (UFRJ), we study how low-power sensors can compress readings before sending them, and what that does to centralised and federated learning.</p>
-<a class="textlink" href="research.html">About the project →</a></article>
-</div>
-</div>
-</section>
 <section class="bodypart" id="about">
-<div class="inner profile"><img src="assets/img/dpnew.webp" alt="Rupendra Pratap Singh Hada" loading="lazy"><div><div class="mono eyebrow">03 &nbsp; / &nbsp; About</div><h2>Dr. Rupendra Pratap Singh Hada</h2>
+<div class="inner profile"><img src="assets/img/dpnew.webp" alt="Rupendra Pratap Singh Hada" loading="lazy"><div><div class="mono eyebrow">01 &nbsp; / &nbsp; About Me</div><h2>Dr. Rupendra Pratap Singh Hada</h2>
 <p>I’m a <strong>FAPESP Postdoctoral Fellow</strong> at COPPE, Federal University of Rio de Janeiro (UFRJ), Brazil. I work with Prof. Miguel Elias Mitre Campista on EcoSustain. We study how compressing sensor readings affects centralised and federated machine learning.</p>
 <p>I earned my PhD in Computer Science at IIT Indore in 2025. My doctoral research focused on locating sensors without GPS and extending the lifetime of wireless networks.</p>
 <div class="row"><a class="textlink" href="https://scholar.google.com/citations?user=U71yWh8AAAAJ" target="_blank" rel="noopener">Google Scholar</a><a class="textlink" href="https://orcid.org/0000-0002-2780-7125" target="_blank" rel="noopener">ORCID</a><a class="textlink" href="https://github.com/rupendra248" target="_blank" rel="noopener">GitHub</a><a class="textlink" href="https://www.linkedin.com/in/rupendra-hada/" target="_blank" rel="noopener">LinkedIn</a></div></div></div>
 </section>
+<section class="bodypart" id="research">
+<div class="inner themes">
+<div class="spread paper-head"><div><div class="mono eyebrow">02 &nbsp; / &nbsp; Research</div><h2>Research Themes</h2></div><a class="textlink" href="research.html">All research →</a></div>
+<div class="cards">
+<article class="card"><div class="plate dark"><svg viewBox="0 0 600 400" role="img" aria-label="Three sensors compress their readings before sending them to a shared learning model."><g fill="none" stroke="#efd18e" stroke-width="2"><g opacity=".45"><circle cx="486" cy="200" r="46"/><circle cx="486" cy="200" r="78" stroke-dasharray="4 6"/></g><g stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5"><path d="M92 88l9-17 9 30 9-37 9 44 9-27 9 16 9-22 9 26 9-19 9 12 9-6"/><path d="M92 200l9 13 9-26 9 32 9-41 9 39 9-23 9 13 9-21 9 25 9-13 9 2"/><path d="M92 312l9-12 9 23 9-35 9 37 9-30 9 24 9-13 9 19 9-22 9 13 9-4"/></g><g stroke-width="5" stroke-linecap="round"><path d="M262 76v24M276 82v12M290 79v18"/><path d="M262 188v24M276 194v12M290 191v18"/><path d="M262 300v24M276 306v12M290 303v18"/></g><path d="M312 88L462 188M312 200H452M312 312L462 212" stroke-dasharray="5 6"/></g><g fill="#0a2624" stroke="#ffe7a1" stroke-width="2.5"><circle cx="58" cy="88" r="17"/><circle cx="58" cy="200" r="17"/><circle cx="58" cy="312" r="17"/></g><path d="M486 174l26 26-26 26-26-26z" fill="#ffe091"/><g font-family="Menlo,Consolas,monospace" font-size="20" fill="#fff3cc" text-anchor="middle"><text x="146" y="378">Readings</text><text x="286" y="378">Compressed</text><text x="486" y="318">Model</text></g></svg></div>
+<div class="mono">EcoSustain · Current</div><h3>Learning from compressed data</h3>
+<p>At COPPE, Federal University of Rio de Janeiro (UFRJ), we study how low-power sensors can compress readings before sending them, and what that does to centralised and federated learning.</p>
+<a class="textlink" href="research.html">About the project →</a></article>
+<article class="card"><div class="plate"><img src="assets/img/home/prototype.webp" width="840" height="560" loading="lazy" decoding="async" alt="Sensor prototype with radio, GPS module and Arduino board on a breadboard."></div>
+<div class="mono">Energy</div><h3>Networks that last longer</h3>
+<p>Clusters pick their head by remaining energy, distance and connectivity, so no single battery drains first. Evaluated in simulation and on a hardware prototype.</p>
+<a class="textlink" href="research.html">Figures and details →</a></article>
+<article class="card"><div class="plate"><img src="assets/img/home/field-trial.webp" width="840" height="560" loading="lazy" decoding="async" alt="Anchor nodes and a sensor node marked on an open field during a trial."></div>
+<div class="mono">Localisation</div><h3>Finding sensors without GPS</h3>
+<p>My doctoral work located sensors from radio signals alone, using signal strength, angle of arrival and iterative multilateration. We tested it in simulation and in the field.</p>
+<a class="textlink" href="https://doi.org/10.1145/3715914" target="_blank" rel="noopener">Read the ACM TOSN paper ↗</a></article>
+</div>
+</div>
+</section>
 <section class="bodypart" id="papers"><div class="inner">
-<div class="spread paper-head"><div><div class="mono eyebrow">04 &nbsp; / &nbsp; Papers</div><h2>Publications</h2></div><a class="textlink" href="publications.html">Publication details →</a></div>
+<div class="spread paper-head"><div><div class="mono eyebrow">03 &nbsp; / &nbsp; Papers</div><h2>Publications</h2></div><a class="textlink" href="publications.html">Publication details →</a></div>
 <article class="record"><div class="mono">2026</div><div class="info"><div class="venue">Array</div><h3><a href="publications.html#hada2026systematic">Systematic effects of evaluation protocols in WiFi fingerprint localisation: Uncertainty and dependence on survey geometry</a></h3><p>Rupendra Pratap Singh Hada, Hemendra Singh Hada</p></div><a class="paper-go" href="https://doi.org/10.1016/j.array.2026.101407" target="_blank" rel="noopener" aria-label="Open DOI for Systematic effects of evaluation protocols in WiFi fingerprint localisation: Uncertainty and dependence on survey geometry">DOI ↗</a></article>
 <article class="record"><div class="mono">2025</div><div class="info"><div class="venue">ACM Transactions on Sensor Networks</div><h3><a href="publications.html#hada2025hybrid">A Hybrid Approach for Localisation of Sensor Nodes in Remote Locations</a></h3><p>Rupendra Pratap Singh Hada, Abhishek Srivastava</p></div><a class="paper-go" href="https://doi.org/10.1145/3715914" target="_blank" rel="noopener" aria-label="Open DOI for A Hybrid Approach for Localisation of Sensor Nodes in Remote Locations">DOI ↗</a></article>
 <article class="record"><div class="mono">2024</div><div class="info"><div class="venue">ACM Transactions on Embedded Computing Systems</div><h3><a href="publications.html#hada2024dynamic">Dynamic Cluster Head Selection in WSN</a></h3><p>Rupendra Pratap Singh Hada, Abhishek Srivastava</p></div><a class="paper-go" href="https://doi.org/10.1145/3665867" target="_blank" rel="noopener" aria-label="Open DOI for Dynamic Cluster Head Selection in WSN">DOI ↗</a></article>
@@ -117,6 +112,12 @@ gtag('config', 'G-PG6XPCJNNG');
 <article class="record"><div class="mono">2023</div><div class="info"><div class="venue">Journal of Web Engineering</div><h3><a href="publications.html#hada2023hybrid">A Study and Analysis of a New Hybrid Approach for Localization in Wireless Sensor Networks</a></h3><p>Rupendra Pratap Singh Hada, Uttkarsh Aggarwal, Abhishek Srivastava</p></div><a class="paper-go" href="https://doi.org/10.13052/jwe1540-9589.2224" target="_blank" rel="noopener" aria-label="Open DOI for A Study and Analysis of a New Hybrid Approach for Localization in Wireless Sensor Networks">DOI ↗</a></article>
 <article class="record"><div class="mono">2021</div><div class="info"><div class="venue">International Journal of Next-Generation Computing</div><h3><a href="publications.html#hada2021product">A product recommendation system for solving the cold start problem</a></h3><p>Shrutika Chouhan, Rupendra Pratap Singh Hada</p></div><a class="paper-go" href="https://doi.org/10.47164/ijngc.v12i4.312" target="_blank" rel="noopener" aria-label="Open DOI for A product recommendation system for solving the cold start problem">DOI ↗</a></article>
 </details></div></section>
+<section class="bodypart" id="network" tabindex="-1" aria-labelledby="network-title">
+<div class="inner feature"><div><div class="mono eyebrow">04 &nbsp; / &nbsp; Featured Research</div><h2 id="network-title">Who speaks<br><em>for the forest?</em></h2></div>
+<div><p>Sending readings to a distant base station takes more energy than sending them to a neighbour. If the same sensor always makes that longer transmission, its battery can run out first.</p>
+<p>The illustration hands the job to the sensor with the most battery power, or keeps one leader for comparison. In our research, we also consider how many neighbours each sensor can reach and how far it sits from the centre of its group and the base station.</p>
+<div class="row"><a class="textlink" href="https://doi.org/10.1145/3665867" target="_blank" rel="noopener">Read the ACM TECS paper ↗</a><a class="textlink" href="#forest">Back to simulation ↑</a></div></div></div>
+</section>
 
 </main>
 <footer id="contact"><div class="inner"><div class="mono eyebrow">Contact</div><h2>Let’s talk research.</h2><a class="contact" href="mailto:roodra248@gmail.com">roodra248@gmail.com</a>
